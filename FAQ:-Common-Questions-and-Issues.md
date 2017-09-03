@@ -1,1 +1,28 @@
-TODO
+## FAQ
+### Why is Active Mode off by default?
+- The extension can be used in manual mode by cleanup buttons manually.
+- People get annoyed when something gets done without their permission.
+- There's no way to get deleted cookies back at this time; so if the cookies are deleted, they are gone forever.
+
+### Why does the "delay before cleaning" default to 1 minute?
+- Consistency. Chrome's Alarm API fires off only after a minute.
+- Also, don't want to provide different defaults for different browsers since it is impossible since I have to test for each browser to see if the defaults stick (browser detection is not foolproof).
+
+### Is there a way to turn off notifications?
+- Yeah, it's on the settings page. Click the gearbox in the top right of the popup.
+
+### Is there a way to control how long the notifications last?
+- Not at this time since Firefox lacks some of the Notification APIs that exists in Chrome.
+- While I could do it for Chrome, it would most likely break for Firefox
+
+### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie whitelist in Firefox or Chrome?
+- The main issue is that there's no API to access those.
+
+## Issues
+### I get a whitelist undefined error in Firefox
+- Turn on e10s.
+- Turn off contextual identities support in the extension.
+
+
+
+
