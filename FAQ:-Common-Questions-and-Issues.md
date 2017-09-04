@@ -1,7 +1,8 @@
 ## FAQ
 ### Why is Active Mode off by default?
-- The extension can be used in manual mode by cleanup buttons manually.
+- The extension can be used in manual mode by using cleanup buttons manually.
 - People get annoyed when something gets done without their permission.
+- It gives people the chance to choose which domains to keep cookies in the whitelist.
 - There's no way to get deleted cookies back at this time; so if the cookies are deleted, they are gone forever.
 
 ### Why does the "delay before cleaning" default to 1 minute?
