@@ -1,7 +1,10 @@
 ## FAQ
 ### Why is Active Mode off by default?
 - The extension can be used in manual mode by using cleanup buttons manually.
-- People get annoyed when something gets done without their permission.
+- People get annoyed when something gets done without their permission. Example a Self-Destructing Cookies review:
+  - >BE CAREFUL
+On first run, the Program destroyed all my cookies WITHOUT WARNING and tells me how I can recover it afterwards.
+Really? Ridiculous!
 - It gives people the chance to choose which domains to keep cookies in the whitelist.
 - There's no way to get deleted cookies back at this time; so if the cookies are deleted, they are gone forever.
 
