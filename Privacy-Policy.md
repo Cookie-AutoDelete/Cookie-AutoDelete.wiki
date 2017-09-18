@@ -1,0 +1,1 @@
+Cookie AutoDelete does not collect or send data out to any "home" server.
