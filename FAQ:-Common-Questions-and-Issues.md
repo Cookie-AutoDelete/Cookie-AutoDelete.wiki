@@ -22,6 +22,10 @@ Really? Ridiculous!
 ### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie whitelist in Firefox or Chrome?
 - The main issue is that there's no API to access those.
 
+### How do I set all cookies to be deleted on browser restart rather than on tab close?
+- Add a wildcard * to the greylist.
+- Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site.
+
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
