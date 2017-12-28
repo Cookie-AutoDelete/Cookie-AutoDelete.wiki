@@ -26,6 +26,13 @@ Really? Ridiculous!
 - Add a wildcard * to the greylist.
 - Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site.
 
+### What do all the cleanup options mean?
+| |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|GreyList|WhiteList|
+|---|:---:|:---:|:---:|:---:|
+|Normal Cleanup|X|   |   |   |
+|Cleanup, include open tabs|X|X|   |   |
+|Startup cleanup|X|   |X|   |
+|Startup cleanup with "Clean Cookies from Open Tabs on Startup"|X|X|X|   |
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
