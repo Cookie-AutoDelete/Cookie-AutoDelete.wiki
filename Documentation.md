@@ -1,7 +1,7 @@
 ## Settings
 ### Enable Automatic Cleaning
 - Disabled: Extension can be used manually with the popup buttons.
-- Enabled: This is Self Destructing Cookies default mode. Automatic Cleaning happens on tab close.
+- Enabled: Automatic Cleaning happens on tab close and well as browser restart.
 
 ### Delay
 - Delay before the automatic clean after tab close
