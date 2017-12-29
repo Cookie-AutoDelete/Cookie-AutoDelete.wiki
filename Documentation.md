@@ -26,6 +26,9 @@
 - Due to a bug in FF 55, 2.X.X+ will work with this setting ON in FF 56+
 - Use 1.X.X for Firefox versions less than 56.
 
+### Enable Localstorage Support (Firefox 58+ Only)
+
+
 ## List of Expressions
 ### Enter Expression
 - Enter expressions in this format:
