@@ -23,15 +23,44 @@
 
 ### Enable Support for Firefox's Container Tabs (Firefox Only)
 - Enables whitelist and cleaning support for Firefox's Container Tabs
-- Due to a bug in FF 55, 2.X.X+ will work with this setting ON in FF 56+
+- Due to a bug in FF 55, 2.X.X+ will work only with this setting ON in FF 56+
 - Use 1.X.X for Firefox versions less than 56.
 
 ### Enable Localstorage Support
 - Currently supported in Firefox 58+
-
+- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared delete old localstorage.
+- The API for localstorage cleaning doesn't appear to support Containers. So if cookies from one container are cleared, then all of the site's localstorage from *all containers* are deleted regardless of whitelisting rules.
+  - You are still able to enable both Containers and Localstorage cleaning but a warning will appear. 
+- Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the localstorage setting on.
+  - The cookie's name and content are very obvious to what the purpose is.
+  - Fortunately, not many sites only use localstorage, so this shouldn't be a major issue.
+![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
 
 ## List of Expressions
 ### Enter Expression
 - Enter expressions in this format:
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
+
+
+### Importing Expressions (Courtesy of ElectricFeet) 
+- Create a .json file with the format: 
+
+	```
+	{
+	  "default": [
+	    {
+	      "expression": "github.com",
+	      "listType": "GREY"
+	    },
+	    {
+	      "expression": "example.com",
+	      "listType": "WHITE"
+	    }
+	  ]
+	}
+	```
+
+	specifying, for each domain expression, "WHITE" or "GREY" (to be whitelisted or greylisted).
+
+- In the Settings panel, select the "Import Expressions" button in the "List of Expressions" tab.
