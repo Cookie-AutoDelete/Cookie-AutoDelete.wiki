@@ -12,7 +12,7 @@
 - This is shown only in the Welcome Screen of the settings
 
 ### Show Number of Cookies for that Domain
-- Detects how many cookies does that domain store in the browser icon
+- Detects how many cookies does that site store in the browser icon of CAD
 
 ### Show Notification After Cookie CleanUp
 - Show a notification about how many cookies were deleted and for which domains
@@ -28,7 +28,7 @@
 
 ### Enable Localstorage Support
 - Currently supported in Firefox 58+
-- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared delete old localstorage.
+- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared upon enabling the setting
 - The API for localstorage cleaning doesn't appear to support Containers. So if cookies from one container are cleared, then all of the site's localstorage from *all containers* are deleted regardless of whitelisting rules.
   - You are still able to enable both Containers and Localstorage cleaning but a warning will appear. 
 - Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the localstorage setting on.
