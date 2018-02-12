@@ -43,6 +43,13 @@
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
 
+### Whitelisting
+- Whitelist sites where cookies are **never** deleted
+- Useful for sites where you want to stay logged in
+
+### Greylisting
+- Greylist sites where cookies are only there until the **browser restarts**
+- Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
 
 ### Importing Expressions (Courtesy of ElectricFeet) 
 - Create a .json file with the format: 
