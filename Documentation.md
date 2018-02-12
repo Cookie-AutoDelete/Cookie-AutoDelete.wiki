@@ -34,6 +34,7 @@
 - Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the localstorage setting on.
   - The cookie's name and content are very obvious to what the purpose is.
   - Fortunately, not many sites only use localstorage, so this shouldn't be a major issue.
+- As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
 ![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
 
 ## List of Expressions
