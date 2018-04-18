@@ -7,6 +7,13 @@
 - Delay before the automatic clean after tab close
 - Useful for those accidental tab closes
 
+### Enable Cleanup on Domain Change
+- Enable this to active cleanup when you move from one domain to another within the same tab.
+- Ex. Go from `google.com` to `reddit.com` in the same tab, `google.com`'s site data are cleaned within the delay
+- Useful for people who don't use a lot of tabs
+- This could break some sites which rely on cookies from another site to login. Ex. Log in to `youtube.com` -> redirect to `google.com` -> redirect back to `youtube.com`
+  - Some solutions are to have a higher delay or greylist those sites
+
 ### Log Total Number Of Cookies Deleted
 - Keeps track of how many cookies are deleted
 - This is shown only in the Welcome Screen of the settings
