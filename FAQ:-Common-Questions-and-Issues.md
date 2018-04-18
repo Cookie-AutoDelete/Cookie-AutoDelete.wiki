@@ -33,6 +33,16 @@ Really? Ridiculous!
 |Cleanup, include open tabs|X|X|   |   |
 |Startup cleanup|X|   |X|   |
 |Startup cleanup with "Clean Cookies from Open Tabs on Startup"|X|X|X|   |
+
+### What is the state of the WebExtension API to clean X data?
+
+- [X] Standard HTTP Cookies [(Cookie API)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/cookies)
+- [ ] HTTP Strict Transport Security (HSTS) Pinning (No API, but can set `SiteSecurityServiceState.txt` to read-only in Firefox)
+- [ ] Local Shared Objects (Flash Cookies) [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removePluginData)
+- [X] HTML5 Local Storage [(browsingData API, with support for cleaning by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removeLocalStorage)
+- [ ] HTML5 IndexedDB [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+- [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
