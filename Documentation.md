@@ -11,6 +11,11 @@
 - Keeps track of how many cookies are deleted
 - This is shown only in the Welcome Screen of the settings
 
+### Enable Cleanup Log
+- Keeps track of how many cookies are deleted
+- Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
+- Useful for debugging your expression rules
+
 ### Show Number of Cookies for that Domain
 - Detects how many cookies does that site store in the browser icon of CAD
 
