@@ -18,7 +18,7 @@
 - Keeps track of how many cookies are deleted
 - This is shown only in the Welcome Screen of the settings
 
-### Enable Cleanup Log
+### Enable Cleanup Log and Counter
 - Keeps track of how many cookies are deleted
 - Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
 - Useful for debugging your expression rules
