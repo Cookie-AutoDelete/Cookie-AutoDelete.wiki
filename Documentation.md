@@ -56,6 +56,8 @@
 - Enter expressions in this format:
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
+  - Side tip, the wildcard functions similarly as you would expect: `gi*b.com` will match `gitlab.com` and `github.com`
+     - This means that if you want to set all cookies to delete after browser restart, add a `*` to the greylist
 
 ### Whitelisting
 - Whitelist sites where cookies are **never** deleted
