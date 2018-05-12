@@ -60,7 +60,7 @@ Really? Ridiculous!
 ![](https://user-images.githubusercontent.com/17077613/39648956-ebdf3f3c-4f98-11e8-801e-c15f8a945b17.png)
 
 5. Find the offending site
-   - Note: If you don't see your site here, then CAD **is not monitoring it**. Some other external program is causing your issue.
+   - Note: If you don't see your site here, then CAD **is not monitoring it**. Some other external program/extension/tool is causing your issue.
 
 After finding that site, you will see a reason why that site's cookies is being Kept/Cleaned. Hopefully this will result in less reports. :)
 
