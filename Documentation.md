@@ -88,3 +88,11 @@
 	specifying, for each domain expression, "WHITE" or "GREY" (to be whitelisted or greylisted).
 
 - In the Settings panel, select the "Import Expressions" button in the "List of Expressions" tab.
+
+## Cleanup Log
+- The cleanup log can be used as a quick way to see which sites were deleted or for debugging why a site's cookies are being kept or cleaned.
+- Each individual cleanup object has a datetime stamp and a summary of which sites were deleted
+- You can expand this to show more information
+
+### Filtering options
+- After expanding, you can use the filtering options to filter sites by Keep (Green) or Clean (Red)
