@@ -48,6 +48,29 @@ Really? Ridiculous!
 - Turn on e10s.
 - Turn off contextual identities support in the extension.
 
+### Why are `example.com's` cookies being Kept/Cleaned?
+- Remember to try everything you can before reporting it on GitHub.
+- Please note that if you report a individual site, you might not get any traction from me or from other contributors as most of us don't have problems with individual sites.
+  - If the issue report doesn't contain a lot of information and if it's working fine for most people, then the issue will be closed and be redirected here.
 
+1. Make sure the `Cleanup Log` is enabled in the settings
 
+2. Trigger a cleanup automatically or manually from the popup
+
+3. Go to the Cleanup Log in the settings (different tab)
+
+![](https://user-images.githubusercontent.com/17077613/39634771-8057a34e-4f70-11e8-97d3-e43e9b6c4c8c.png)
+
+4. Click on the latest log to expand it
+   - Every site you see here is all the sites that CAD is monitoring
+   - Green means the site's cookies were kept
+   - Red means the site's cookies were deleted
+![](https://user-images.githubusercontent.com/17077613/39648956-ebdf3f3c-4f98-11e8-801e-c15f8a945b17.png)
+
+5. Find the offending site
+   - Note: If you don't see your site here, then CAD **is not monitoring it**. Some other external program is causing your issue.
+
+After finding that site, you will see a reason why that site's cookies is being Kept/Cleaned. Hopefully this will result in less reports. :)
+
+![](https://user-images.githubusercontent.com/17077613/38772282-cdb263d8-3fe7-11e8-850e-9c196d420f28.PNG)
 
