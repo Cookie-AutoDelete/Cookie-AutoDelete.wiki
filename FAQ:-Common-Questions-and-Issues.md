@@ -30,9 +30,12 @@ Really? Ridiculous!
 
 - [X] Standard HTTP Cookies [(Cookie API)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/cookies)
 - [ ] HTTP Strict Transport Security (HSTS) Pinning (No API, but can set `SiteSecurityServiceState.txt` to read-only in Firefox)
+  - This is also what CCleaner refers as "cookies".
 - [ ] Local Shared Objects (Flash Cookies) [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removePluginData)
 - [X] HTML5 Local Storage [(browsingData API, with support for cleaning by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removeLocalStorage)
 - [ ] HTML5 IndexedDB [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+  - This also appears in Firefox's Manage Cookies and SiteData as "Storage" if CAD's localstorage cleanup is available.
+
 - [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
 
 ## Issues
