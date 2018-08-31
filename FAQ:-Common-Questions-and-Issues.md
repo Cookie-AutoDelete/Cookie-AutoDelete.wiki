@@ -35,7 +35,7 @@ Really? Ridiculous!
 - [X] HTML5 Local Storage [(browsingData API, with support for cleaning by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removeLocalStorage)
 - [ ] HTML5 IndexedDB [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
   - This also appears in Firefox's Manage Cookies and SiteData as "Storage" if CAD's localstorage cleanup is available.
-
+![](https://user-images.githubusercontent.com/17077613/44936010-ead5a580-ad27-11e8-8ca5-1b156f3a4aa7.png)
 - [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
 
 ## Issues
