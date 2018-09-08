@@ -38,6 +38,9 @@ Really? Ridiculous!
 ![](https://user-images.githubusercontent.com/17077613/44936010-ead5a580-ad27-11e8-8ca5-1b156f3a4aa7.png)
 - [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
 
+### Why can't I move the notification pop-up?
+- Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
+
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
