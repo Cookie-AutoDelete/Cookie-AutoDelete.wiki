@@ -46,6 +46,9 @@ Really? Ridiculous!
 - Turn on e10s.
 - Turn off contextual identities support in the extension.
 
+### Can't install this extension on Firefox
+- You probably have `privacy.resistFingerprinting` enabled in `about:config` which can cause a different Firefox version to be shown.
+
 ### Why are `example.com's` cookies being Kept/Cleaned?
 - Remember to try everything you can before reporting it on GitHub.
 - Please note that if you report a individual site, you might not get any traction from me or from other contributors as most of us don't have problems with individual sites.
