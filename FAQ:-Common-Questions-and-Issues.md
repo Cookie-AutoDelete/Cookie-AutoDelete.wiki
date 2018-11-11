@@ -48,6 +48,7 @@ Really? Ridiculous!
 
 ### Can't install this extension on Firefox
 - You probably have `privacy.resistFingerprinting` enabled in `about:config` which can cause a different Firefox version to be shown.
+- Reset `general.useragent.override` in `about:config` if it has been changed.
 
 ### Why are `example.com's` cookies being Kept/Cleaned?
 - Remember to try everything you can before reporting it on GitHub.
