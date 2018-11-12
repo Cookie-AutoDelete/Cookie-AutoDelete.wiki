@@ -46,6 +46,14 @@ Really? Ridiculous!
 - Turn on e10s.
 - Turn off contextual identities support in the extension.
 
+### Cookies are not being deleted
+- Clear all your cookies (start with a clean slate)
+- Reset settings other cookie extensions might have made in about:config -> restore default of all network.cookie.* preferences
+- Reset Profiles for your browser and try Cookie AutoDelete again in a fresh profile 
+
+### Some cookies are being deleted
+- If you are coming from SDC and find that some cookies are deleted on shutdown, it's probably because SDC still has it whitelist intact in Firefox permissions. In this case, try deleting `permissions.sqlite` in your profile.
+
 ### Can't install this extension on Firefox
 - You probably have `privacy.resistFingerprinting` enabled in `about:config` which can cause a different Firefox version to be shown.
 - Reset `general.useragent.override` in `about:config` if it has been changed.
