@@ -58,6 +58,10 @@ Really? Ridiculous!
 - You probably have `privacy.resistFingerprinting` enabled in `about:config` which can cause a different Firefox version to be shown.
 - Reset `general.useragent.override` in `about:config` if it has been changed.
 
+### Popup display doesn't look correct
+![](https://user-images.githubusercontent.com/38152018/38452296-6eae57b4-39fe-11e8-988f-7ad82f137f49.jpg)
+- [Remove WindowBlinds](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/380)
+
 ### Why are `example.com's` cookies being Kept/Cleaned?
 - Remember to try everything you can before reporting it on GitHub.
 - Please note that if you report a individual site, you might not get any traction from me or from other contributors as most of us don't have problems with individual sites.
