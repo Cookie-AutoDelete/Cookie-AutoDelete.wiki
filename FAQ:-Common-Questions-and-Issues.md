@@ -41,6 +41,13 @@ Really? Ridiculous!
 ### Why can't I move the notification pop-up?
 - Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
 
+### What are the Permissions used for?
+- Access your data for all websites: CAD requests this to delete cookies for all sites
+- Clear recent browsing history, cookies and related data: Ability to delete Localstorage.
+- Display notifications to you: Self explanatory.
+- Read and modify privacy settings: Automatic detection of First Party Isolation support. Although the Privacy permission gives CAD "read and modify" permissions, NO MODIFICATIONS are done to your privacy settings, CAD only reads the setting of First Party Isolation. The privacy permission unfortunately cannot be given granular control, so this will stay for now.
+- Access browser tabs: CAD uses this permission to display the site hostname in the popup for easy whitelisting/greylisting, displaying the amount of cookies for that site, and which rules apply to that site.
+
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
