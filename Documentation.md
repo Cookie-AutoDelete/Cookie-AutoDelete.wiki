@@ -24,6 +24,7 @@
 - Keeps track of how many cookies are deleted
 - Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
 - Useful for debugging your expression rules
+- Enabling this allows you to restore deleted cookies in CAD versions > 3.0.0
 
 ### Show Number of Cookies for that Domain
 - Detects how many cookies does that site store in the browser icon of CAD
@@ -41,7 +42,8 @@
 - Use 1.X.X for Firefox versions less than 56.
 
 ### Enable Localstorage Support
-- Currently supported in Firefox 58+
+- Currently supported in Firefox 58+ (Desktop only)
+  - If you get a cleanup error on Android, try disabling Localstorage support
 - Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared upon enabling the setting. This only happens once so you start with a clean localstorage.
 - The API for localstorage cleaning doesn't appear to support Containers. So if cookies from one container are cleared, then all of the site's localstorage from *all containers* are deleted regardless of whitelisting rules.
   - You are still able to enable both Containers and Localstorage cleaning but a warning will appear. 
