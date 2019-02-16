@@ -62,6 +62,11 @@
      - This means that if you want to set all cookies to delete after browser restart, add a `*` to the greylist
 - `www.example.com` matches a rule for `example.com` because the `www` part is stripped
 
+### Whitelisting individual cookies
+1. Add the site to the whitelist
+2. Uncheck `Keep All Cookies`
+3. Check the box with the cookie names you wish to keep
+
 ### Whitelisting
 - Whitelist sites where cookies are **never** deleted
 - Useful for sites where you want to stay logged in
