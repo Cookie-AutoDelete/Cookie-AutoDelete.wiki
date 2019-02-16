@@ -48,6 +48,9 @@ Really? Ridiculous!
 - Read and modify privacy settings: Automatic detection of First Party Isolation support. Although the Privacy permission gives CAD "read and modify" permissions, NO MODIFICATIONS are done to your privacy settings, CAD only reads the setting of First Party Isolation. The privacy permission unfortunately cannot be given granular control, so this will stay for now.
 - Access browser tabs: CAD uses this permission to display the site hostname in the popup for easy whitelisting/greylisting, displaying the amount of cookies for that site, and which rules apply to that site.
 
+### How do I reset the extension settings?
+https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-454472981
+
 ## Issues
 ### I get a whitelist undefined error in Firefox
 - Turn on e10s.
