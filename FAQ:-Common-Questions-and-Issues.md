@@ -106,3 +106,6 @@ After finding that site, you will see a reason why that site's cookies is being 
 
 ![](https://user-images.githubusercontent.com/17077613/38772282-cdb263d8-3fe7-11e8-850e-9c196d420f28.PNG)
 
+### Why are cookies still being shown through CCleaner if it was deleted through Cookie AutoDelete?
+- CCleaner is an external program that scans your computer files and known cookie folders.
+- You have the `Enable Cleanup Log and Counter` checked/enabled, which keeps a historic record of those cookies that were removed from the browser's cookie area.  This feature allows you to restore the deleted cookies within that cleanup time just in case you wish to keep one or more of those cookies again (at the time of undo/restoring them you should ensure that cookie doesn't get erased again afterwards).  The sites (as well as 3rd party sites) should not be able to see those deleted cookies as it is kept in a separate area.
