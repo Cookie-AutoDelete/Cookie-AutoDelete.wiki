@@ -16,6 +16,7 @@ Really? Ridiculous!
 
 ### How do I set all cookies to be deleted on browser restart rather than on tab close?
 - Add a wildcard * to the greylist.
+- Uncheck 'Keep All Cookies' (and 'Keep Localstorage' if desired)
 - Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site.
 
 ### What do all the cleanup options mean?
@@ -63,6 +64,7 @@ https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-4
 
 ### Some cookies are being deleted
 - If you are coming from SDC and find that some cookies are deleted on shutdown, it's probably because SDC still has it whitelist intact in Firefox permissions. In this case, try deleting `permissions.sqlite` in your profile.
+- Some sites may set 'Session' cookies instead of 'Persistent' Cookies.  Session cookies (and Expired cookies) may be automatically removed outside of this webextension.  [Issue#518](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/518)
 
 ### Can't install this extension on Firefox
 - You probably have `privacy.resistFingerprinting` enabled in `about:config` which can cause a different Firefox version to be shown.
