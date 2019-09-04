@@ -66,7 +66,7 @@ https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-4
 - If you are coming from SDC and find that some cookies are deleted on shutdown, it's probably because SDC still has it whitelist intact in Firefox permissions. In this case, try deleting `permissions.sqlite` in your profile.
 
 ### Some cookies are being deleted even though the site is greylisted or whitelisted
-- Some sites may set 'Session' cookies instead of 'Persistent' Cookies.   [Issue#518](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/518)
+- Some sites may set ['Session' cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#Session_cookies) instead of 'Persistent' Cookies.   [Issue#518](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/518)
 - Some sites may set an expiry date/time for those cookies.
   - These cookies may be automatically removed outside of this webextension.
 - The browser and/or other cookie handling extensions may have removed them.
