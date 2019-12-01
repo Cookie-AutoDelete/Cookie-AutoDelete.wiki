@@ -1,3 +1,6 @@
+The following FAQ assumes that you already have our web extension installed.  
+
+If you don't, please visit the [repository homepage](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete) or the [wiki homepage](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/wiki) for links to official channels as well as self-installation.
 ## FAQ
 ### Why is Automatic Cleaning off by default?
 - The extension can be used in manual mode by using cleanup buttons manually.
