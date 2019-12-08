@@ -18,9 +18,9 @@ Really? Ridiculous!
 - The main issue is that there's no API to access those.
 
 ### How do I set all cookies to be deleted on browser restart rather than on tab close?
-- Add a wildcard * to the greylist.
-- Uncheck `Keep All Cookies` (and `Keep Localstorage` if desired/available)
-- Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site.
+- Add a wildcard `*` to the greylist.
+- Uncheck `Keep All Cookies` (and uncheck `Keep Localstorage` if desired/available)
+- Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site in the popup.
 
 ### What do all the cleanup options mean?
 | |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|GreyList|WhiteList|
