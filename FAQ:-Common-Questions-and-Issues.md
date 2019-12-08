@@ -19,7 +19,8 @@ Really? Ridiculous!
 
 ### How do I set all cookies to be deleted on browser restart rather than on tab close?
 - Add a wildcard `*` to the greylist.
-- Uncheck `Keep All Cookies` (and uncheck `Keep Localstorage` if desired/available)
+- Ensure `Keep All Cookies` is **still CHECKED/ENABLED** (as well as `Keep Localstorage` if desired/available) on the greylist wildcard.
+- To keep certain cookies forever and remove the rest after browser restart, the domain should be added to both whitelist and greylist, with the cookies to keep forever on whitelist checked/enabled.
 - Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site in the popup.
 
 ### What do all the cleanup options mean?
