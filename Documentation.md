@@ -75,7 +75,8 @@
 - Greylist sites where cookies are only there until the **browser restarts**
 - Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
 
-### Importing Expressions (Courtesy of ElectricFeet) 
+### Importing Expressions
+(Initial Format Courtesy of ElectricFeet, revised 2020/01/29 courtesy of jsrath / issue #602) 
 - Create a .json file with the format: 
 
 	```
@@ -83,11 +84,13 @@
 	  "default": [
 	    {
 	      "expression": "github.com",
-	      "listType": "GREY"
+	      "listType": "GREY",
+	      "storeId": "default"
 	    },
 	    {
 	      "expression": "example.com",
-	      "listType": "WHITE"
+	      "listType": "WHITE",
+	      "storeId": "default"
 	    }
 	  ]
 	}
