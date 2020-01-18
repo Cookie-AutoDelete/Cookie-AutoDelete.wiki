@@ -76,7 +76,7 @@
 - Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
 
 ### Importing Expressions
-(Initial Format Courtesy of ElectricFeet, revised 2020/01/29 courtesy of jsrath / issue #602) 
+(Initial Format Courtesy of ElectricFeet, revised 2020/01/29 courtesy of Urbs3w / issue #396 and jsrath / issue #602) 
 - Create a .json file with the format: 
 
 	```
