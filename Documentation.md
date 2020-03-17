@@ -61,9 +61,11 @@
   - Side tip, the wildcard functions similarly as you would expect: `gi*b.com` will match `gitlab.com` and `github.com`
      - This means that if you want to set all cookies to delete after browser restart, add a `*` to the greylist
 - `www.example.com` matches a rule for `example.com` because the `www` part is stripped
+- As of v3.1.0, Regular Expressions can be entered in the form of `/google\.(ca|com)/`.  Thanks to maltsev PR #649.
+- As of v3.1.0, Multiple Expressions can be entered.  Just needs to be comma-separated and can be a mix of sites and regular expressions (e.g. `*.github.com, example.com,/mozilla/`) and each value will be added in separately.  Spaces between commas are optional, and will be removed for each expression given.
 
 ### Whitelisting individual cookies
-1. Add the site to the whitelist
+1. Add the site/regular expression to the whitelist
 2. Uncheck `Keep All Cookies`
 3. Check the box with the cookie names you wish to keep
 
@@ -107,3 +109,4 @@
 
 ### Filtering options
 - After expanding, you can use the filtering options to filter sites by Keep (Green) or Clean (Red)
+  - This is currently disabled, and will reappear in future versions.
