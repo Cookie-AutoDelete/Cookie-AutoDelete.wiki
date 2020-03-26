@@ -63,7 +63,7 @@
 - Only affects NEW expressions.  Existing ones will keep their current settings.
 
 ### Uncheck 'Keep LocalStorage' on New Whitelist Expressions
-- For those who want to always default to clean LocalStorage whenever the automatic cleaning happens.
+- For those who want to always default to clean LocalStorage whenever the automatic cleaning happens for that site.
 - Only affects NEW expressions.  Existing ones will keep their current settings.
 
 ## List of Expressions
