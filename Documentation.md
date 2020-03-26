@@ -90,6 +90,7 @@
 ### Greylisting
 - Greylist sites where cookies are only there until the **browser restarts**
 - Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
+- Note that the cleanup may not work as intended if you have the browser session restored upon restart and that domain is still part of the opened tabs, even if 'Clean Cookies from Open Tabs at Startup' is checked, as that tab may have completed loading before the cleanup happened.  A refresh of that tab after a few seconds may resolve this.
 
 ### Importing Expressions
 (Initial Format Courtesy of ElectricFeet, revised 2020/01/29 courtesy of Urbs3w / issue #396 and jsrath / issue #602) 
