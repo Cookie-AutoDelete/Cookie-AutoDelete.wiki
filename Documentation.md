@@ -53,6 +53,19 @@
 - As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
 ![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
 
+### Enable Popup when New Version is Released
+- Whenever this web extension is officially released and updated on your browser, a new tab will be created and show the Welcome page, which houses the Release Notes.
+- Keep it disabled to minimize distractions.
+- A new tab with the Welcome page will always be created for new installations (v3.2.0+).
+
+### Uncheck 'Keep LocalStorage' on New Greylist Expressions
+- For those who want to always default to clean LocalStorage on browser restart for that site.
+- Only affects NEW expressions.  Existing ones will keep their current settings.
+
+### Uncheck 'Keep LocalStorage' on New Whitelist Expressions
+- For those who want to always default to clean LocalStorage whenever the automatic cleaning happens.
+- Only affects NEW expressions.  Existing ones will keep their current settings.
+
 ## List of Expressions
 ### Enter Expression
 - Enter expressions in this format:
