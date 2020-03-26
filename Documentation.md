@@ -34,6 +34,7 @@
 
 ### Clean Cookies from Open Tabs on StartUp
 - Delete cookies from long lasting tabs on startup
+  - Note that previously opened tabs may complete loading BEFORE the extension had a chance to remove those cookies first, especially with greylisting or no listing sites.  You may need to refresh those page again a few seconds after startup. (Issue #559)
 - Useful for pinned tabs. Ex. Google Calendar is pinned and open but other `google.com` cookies will not be deleted since the Google Calendar tab is open unless this option is enabled.
 
 ### Enable Support for Firefox's Container Tabs (Firefox Only)
