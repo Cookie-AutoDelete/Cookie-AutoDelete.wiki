@@ -89,6 +89,8 @@
 
 ### Greylisting
 - Greylist sites where cookies are only there until the **browser restarts**
+  - **Check** `Keep All Cookies` to clear all related cookies for that expression upon browser restart.
+  - **Check** specific cookie names to clear it upon browser restart.  The rest will be treated as non-listed (unless a whitelist entry exists for them).
 - Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
 - Note that the cleanup may not work as intended if you have the browser session restored upon restart and that domain is still part of the opened tabs, even if 'Clean Cookies from Open Tabs at Startup' is checked, as that tab may have completed loading before the cleanup happened.  A refresh of that tab after a few seconds may resolve this.
 
