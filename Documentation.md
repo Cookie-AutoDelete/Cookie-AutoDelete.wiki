@@ -96,28 +96,78 @@
 
 ### Importing Expressions
 (Initial Format Courtesy of ElectricFeet, revised 2020/01/29 courtesy of Urbs3w / issue #396 and jsrath / issue #602) 
+
+Revised to include specific containers and cookie names to keep/clear on reboot.
+
+**WARNING/NOTE:  Imported Expressions MAY overwrite existing expressions if the `expression` is the same (this includes multiple expressions as it will be split upon import)!  It will not delete any existing ones.**
 - Create a .json file with the format: 
 
-	```
-	{
-	  "default": [
-	    {
-	      "expression": "github.com",
-	      "listType": "GREY",
-	      "storeId": "default"
-	    },
-	    {
-	      "expression": "example.com",
-	      "listType": "WHITE",
-	      "storeId": "default"
-	    }
-	  ]
-	}
-	```
-
-	specifying, for each domain expression, "WHITE" or "GREY" (to be whitelisted or greylisted).
+  ```json
+  {
+    "default": [
+      {
+        "expression": "/mozilla/, /example.com/",
+        "listType": "WHITE",
+        "storeId": "default",
+        "cleanLocalStorage": false,
+        "cookieNames": [
+          "_gid",
+          "taarId"
+        ],
+        "id": "This could be a comment that exists only in file",
+        "cleanAllCookies": false
+      },
+      {
+        "expression": "github.com",
+        "listType": "GREY",
+        "storeId": "default"
+      },
+      {
+        "expression": "example.com",
+        "listType": "WHITE",
+        "storeId": "default"
+      }
+    ],
+    "firefox-container-1": [
+      {
+        "expression": "example.com",
+        "listType": "WHITE",
+        "storeId": "firefox-container-1"
+      }
+    ]
+  }
+  ```
 
 - In the Settings panel, select the "Import Expressions" button in the "List of Expressions" tab.
+
+- For Each Expression Object Item:
+  | Setting Item | Example | Description / Comments | Required / Optional |
+  | :--- | :---: | --- | :---: |
+  | `expression` | `"*.mozilla.org, /example/, github.com"` | The domain / regex in question.  Multiple domains must be comma-separated within one set of quotes only.  If there are multiple comma-separated domains in one expression object item, each will have a copy of the settings noted in that item. | **Required** |
+  | `listType` | `"WHITE"` | The list for expression to be categorized under.  Currently only `WHITE` or `GREY`. | **Required** |
+  | `storeId` | `"default"` | For Chrome and Firefox (non-containers), it is `default`.  Firefox container users will have additional storeId e.g. `firefox-container-1`.  See example above for usage.  Note that the display name in Firefox is currently not used in imports. This should be the same name as the parent container. | **Required** |
+  | `cleanLocalStorage` | `true` | Clean localstorage for expression given. | *optional* | 
+  | `cookieNames` | `[ "coo_kie", "tz", "example" ]` | List of cookies to be checked.  Action depends on `listType` | *optional* |
+  | `id` | `YTEBGFv` | While this is exported from CAD, it is not used in import and can be used as a comment line for that expression that is only visible within the file itself. | *optional* |
+  | `cleanAllCookies` | `true` | Cleans All Cookies. (Will Ignore `cookieNames` when cleaning) | *optional* |
+
+- Multiple Containers (Firefox only)
+  - Expressions are grouped by container.
+      ```
+        {
+          "default": [
+            ...
+            "storeId": "default",
+            ...
+          ],
+          "firefox-container-1": [
+            ...
+            "storeId": "firefox-container-1",
+            ...
+          ]
+        }
+      ```
+
 
 ## Cleanup Log
 - The cleanup log can be used as a quick way to see which sites were deleted or for debugging why a site's cookies are being kept or cleaned.
