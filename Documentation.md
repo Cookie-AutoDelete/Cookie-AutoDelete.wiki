@@ -27,7 +27,8 @@
 - Enabling this allows you to restore deleted cookies in CAD versions > 3.0.0
 
 ### Show Number of Cookies for that Domain
-- Detects how many cookies does that site store in the browser icon of CAD
+- _Not available on Firefox Android as no icons show up_
+- Detects how many cookies that domain (excluding third-party cookies) is currently storing.  Sets a little badge text over the browser icon of CAD.
 
 ### Show Notification After Cookie CleanUp
 - Show a notification about how many cookies were deleted and for which domains
