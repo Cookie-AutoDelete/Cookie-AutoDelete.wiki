@@ -68,6 +68,13 @@
 - For those who want to always default to clean LocalStorage whenever the automatic cleaning happens for that site.
 - Only affects NEW expressions.  Existing ones will keep their current settings.
 
+### Debug Mode
+- Upcoming feature.  Enable to output additional details to the console.  
+- Note that some information that may be considered personal may be sent to console.  Use your judgement when copy-pasting or taking a screenshot of it for issues.  Some lines may be expanded further for details.  Ensure that all lines are expanded when submitting a screenshot for issues so that it may assist in having it resolved sooner.
+- Extension console logs can be accessed by either: 
+  - `about:devtools-toolbox?type=extension&id=CookieAutoDelete%40kennydo.com`
+  - `about:debugging#/runtime/this-firefox` and clicking 'Inspect' on CookieAutoDelete.
+
 ## List of Expressions
 ### Enter Expression
 - Enter expressions in this format:
