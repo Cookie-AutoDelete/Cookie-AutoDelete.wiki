@@ -1,14 +1,17 @@
 ## Settings
 ### Enable Automatic Cleaning
+**Default: `Disabled`**
 - Disabled: Extension can be used manually with the popup buttons.
 - Enabled: Automatic Cleaning happens on tab close and well as browser restart.
 
 ### Delay
+**Default: `15` seconds**
 - Delay before the automatic clean after tab close
 - Useful for those accidental tab closes
 
 ### Enable Cleanup on Domain Change
-- Available in 2.2.0
+**Default: `Disabled`**
+- Available from 2.2.0 upwards
 - Enable this to active cleanup when you move from one domain to another within the same tab.
 - Ex. Go from `google.com` to `reddit.com` in the same tab, `google.com`'s site data are cleaned within the delay
 - Useful for people who don't use a lot of tabs
@@ -21,55 +24,71 @@
 - This is shown only in the Welcome Screen of the settings
 
 ### Enable Cleanup Log and Counter
+**Default: `Enabled`**
 - Keeps track of how many cookies are deleted
 - Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
 - Useful for debugging your expression rules
 - Enabling this allows you to restore deleted cookies in CAD versions > 3.0.0
 
 ### Show Number of Cookies for that Domain
+**Default: `Enabled`**
 - _Not available on Firefox Android as no icons show up_
 - Detects how many cookies that domain (excluding third-party cookies) is currently storing.  Sets a little badge text over the browser icon of CAD.
 
 ### Show Notification After Cookie CleanUp
-- Show a notification about how many cookies were deleted and for which domains
+**Default:  `Enabled` and closes itself after `3` seconds**
+- Show a notification about how many cookies were deleted and for which domains, and for how long it should last before closing itself.
+
+### Enable Greylist Cleanup on Browser Restart
+**Default: `Enabled`**
+- Cleans cookies and other site data on browser restart, depending on your greylist and whitelist settings.
+- Browser restart cleanup will not run if an open tab contains `about:sessionrestore`.
 
 ### Clean Cookies from Open Tabs on StartUp
+**Default: `Disabled`**
 - Delete cookies from long lasting tabs on startup
   - Note that previously opened tabs may complete loading BEFORE the extension had a chance to remove those cookies first, thus those cookies were already read by the site/tab first.  You may need to refresh those page again a few seconds after startup for the site to not remember you. (Issue #559)
 - Useful for pinned tabs. Ex. Google Calendar is pinned and open but other `google.com` cookies will not be deleted since the Google Calendar tab is open unless this option is enabled.
 
 ### Enable Support for Firefox's Container Tabs (Firefox Only)
-- Enables whitelist and cleaning support for Firefox's Container Tabs
+**Default: `Disabled`**
+- Enables whitelist and cleaning support for Firefox's Container Tabs (and possibly extensions that utilizes Container Tabs).
 - Due to a bug in FF 55, 2.X.X+ will work only with this setting ON in FF 56+
-- Use 1.X.X for Firefox versions less than 56.
+- Use 1.X.X for Firefox versions less than 56 *(no support will be given for 1.x and 2.x versions)*.
 
-### Enable Localstorage Support
-- Currently supported in Firefox 58+ (Desktop only)
-  - If you get a cleanup error on Android, try disabling Localstorage support
-- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared upon enabling the setting. This only happens once so you start with a clean localstorage.
+### Enable Localstorage Support.
+**Default: `Disabled`**
+- Currently supported in Firefox 58+ (Desktop only) as well as Chrome 74+
+- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared upon enabling the setting. This only happens when you enable the setting so you start with a clean localstorage.
 - The API for localstorage cleaning doesn't appear to support Containers. So if cookies from one container are cleared, then all of the site's localstorage from *all containers* are deleted regardless of whitelisting rules.
   - You are still able to enable both Containers and Localstorage cleaning but a warning will appear. 
 - Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the localstorage setting on.
   - The cookie's name and content are very obvious to what the purpose is.
   - Fortunately, not many sites only use localstorage, so this shouldn't be a major issue.
+  - LocalStorage from local files can not be automatically cleaned through this extension per browser API limitations
 - As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
 ![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
 
 ### Enable Popup when New Version is Released
+**Default: `Disabled`**
 - Whenever this web extension is officially released and updated on your browser, a new tab will be created and show the Welcome page, which houses the Release Notes.
 - Keep it disabled to minimize distractions.
 - A new tab with the Welcome page will always be created for new installations (v3.2.0+).
 
 ### Uncheck 'Keep LocalStorage' on New Greylist Expressions
+**Default: `Disabled`**
 - For those who want to always default to clean LocalStorage on browser restart for that site.
 - Only affects NEW expressions.  Existing ones will keep their current settings.
 
 ### Uncheck 'Keep LocalStorage' on New Whitelist Expressions
+**Default: `Disabled`**
 - For those who want to always default to clean LocalStorage whenever the automatic cleaning happens for that site.
 - Only affects NEW expressions.  Existing ones will keep their current settings.
 
 ### Debug Mode
-- Upcoming feature.  Enable to output additional details to the console.  
+**Default: `Disabled`**
+- Added in 3.2.1+
+- Enable to output additional details to the console.  
 - Note that some information that may be considered personal may be sent to console.  Use your judgement when copy-pasting or taking a screenshot of it for issues.  Some lines may be expanded further for details.  Ensure that all lines are expanded when submitting a screenshot for issues so that it may assist in having it resolved sooner.
 - Extension console logs can be accessed by either: 
   - `about:devtools-toolbox?type=extension&id=CookieAutoDelete%40kennydo.com`
