@@ -35,6 +35,13 @@
 - _Not available on Firefox Android as no icons show up_
 - Detects how many cookies that domain (excluding third-party cookies) is currently storing.  Sets a little badge text over the browser icon of CAD.
 
+### Keep Default Icon
+**Default:  `Disabled`**
+- Available from 3.3.0+
+- Disabled:  Icons will match the color of the list that the domain matches - Blue for whitelist/no cookies, yellow for greylist, red for no matching list.
+- Enabled:  Icons will stay default (blue) regardless if domain is on a matching list.
+- NOTE:  This will be disabled if 'show number of cookies for that domain' above is disabled!
+
 ### Show Notification After Cookie CleanUp
 **Default:  `Enabled` and closes itself after `3` seconds**
 - Show a notification about how many cookies were deleted and for which domains, and for how long it should last before closing itself.
@@ -87,7 +94,7 @@
 
 ### Debug Mode
 **Default: `Disabled`**
-- Added in 3.2.1+
+- Added in 3.3.0+
 - Enable to output additional details to the console.  
 - Note that some information that may be considered personal may be sent to console.  Use your judgement when copy-pasting or taking a screenshot of it for issues.  Some lines may be expanded further for details.  Ensure that all lines are expanded when submitting a screenshot for issues so that it may assist in having it resolved sooner.
 - Extension console logs can be accessed by either: 
