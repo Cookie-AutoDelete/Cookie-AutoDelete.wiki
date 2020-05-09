@@ -4,9 +4,9 @@
 - Disabled: Extension can be used manually with the popup buttons.
 - Enabled: Automatic Cleaning happens on tab close and well as browser restart.
 
-### Delay
+### Delay Before Automatic Cleaning
 **Default: `15` seconds**
-- Delay before the automatic clean after tab close
+- Delay before the automatic clean after tab close and/or domain change
 - Useful for those accidental tab closes
 
 ### Enable Cleanup on Domain Change
