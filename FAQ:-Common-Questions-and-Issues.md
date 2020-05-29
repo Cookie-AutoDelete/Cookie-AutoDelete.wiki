@@ -45,9 +45,12 @@ Really? Ridiculous!
 
 ### Why do I still see storage being used after CAD cleans cookies and localstorage data?
 ![](https://user-images.githubusercontent.com/6724477/55211807-d5840500-51aa-11e9-90c3-9739ac4b5830.png)
+
 As per the words in the top part of the screenshot, there's cookies, persistent storage, and data from non-persistent storage. Second sentence explicitly states that persistent storage will be deleted when we want to, but the website data in the _non-persistent_ storage will (only) be deleted when firefox deems that it needs the space.
 
 The storage size **may** be calculated from both persistent and non-persistent combined, thus clearing the localstorage and cookies may only delete the **persistent** portion of the storage for that website, hence why we see zero cookies and that some storage may still exist - they may be from non-persistent storage, and from my brief research into the storage API on firefox it only has delete all for localStorage.
+
+Cleaning by IndexedDB will soon be implemented.  Once it does, only the latest release of Firefox will be supported for cleaning indexedDB.
 
 ### Why can't I move the notification pop-up?
 - Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
