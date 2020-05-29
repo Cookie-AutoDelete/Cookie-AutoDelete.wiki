@@ -44,6 +44,8 @@ Really? Ridiculous!
 - [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
 
 ### Why do I still see storage being used after CAD cleans cookies and localstorage data?
+As an extension to the above screenshot.
+
 ![](https://user-images.githubusercontent.com/6724477/55211807-d5840500-51aa-11e9-90c3-9739ac4b5830.png)
 
 As per the words in the top part of the screenshot, there's cookies, persistent storage, and data from non-persistent storage. Second sentence explicitly states that persistent storage will be deleted when we want to, but the website data in the _non-persistent_ storage will (only) be deleted when firefox deems that it needs the space.
