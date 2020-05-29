@@ -1,4 +1,5 @@
-## Settings
+# Settings
+## Automatic Cleaning Options
 ### Enable Automatic Cleaning
 **Default: `Disabled`**
 - Disabled: Extension can be used manually with the popup buttons.
@@ -8,6 +9,7 @@
 **Default: `15` seconds**
 - Delay before the automatic clean after tab close and/or domain change
 - Useful for those accidental tab closes
+- Minimum `1` second, Maximum `2147483` seconds, this is due to `setTimeout` limitations
 
 ### Enable Cleanup on Domain Change
 **Default: `Disabled`**
@@ -17,34 +19,6 @@
 - Useful for people who don't use a lot of tabs
 - This could break some sites which rely on cookies from another site to login. Ex. Log in to `youtube.com` -> redirect to `google.com` -> redirect back to `youtube.com`
   - Some solutions are to have a higher delay or greylist those sites
-
-### Log Total Number Of Cookies Deleted
-- Only available in <= 2.1.0
-- Keeps track of how many cookies are deleted
-- This is shown only in the Welcome Screen of the settings
-
-### Enable Cleanup Log and Counter
-**Default: `Enabled`**
-- Keeps track of how many cookies are deleted
-- Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
-- Useful for debugging your expression rules
-- Enabling this allows you to restore deleted cookies in CAD versions > 3.0.0
-
-### Show Number of Cookies for that Domain
-**Default: `Enabled`**
-- _Not available on Firefox Android as no icons show up_
-- Detects how many cookies that domain (excluding third-party cookies) is currently storing.  Sets a little badge text over the browser icon of CAD.
-
-### Keep Default Icon
-**Default:  `Disabled`**
-- Available from 3.3.0+
-- Disabled:  Icons will match the color of the list that the domain matches - Blue for whitelist/no cookies, yellow for greylist, red for no matching list.
-- Enabled:  Icons will stay default (blue) regardless if domain is on a matching list.
-- NOTE:  This will be disabled if 'show number of cookies for that domain' above is disabled!
-
-### Show Notification After Cookie CleanUp
-**Default:  `Enabled` and closes itself after `3` seconds**
-- Show a notification about how many cookies were deleted and for which domains, and for how long it should last before closing itself.
 
 ### Enable Greylist Cleanup on Browser Restart
 **Default: `Enabled`**
@@ -57,6 +31,23 @@
   - Note that previously opened tabs may complete loading BEFORE the extension had a chance to remove those cookies first, thus those cookies were already read by the site/tab first.  You may need to refresh those page again a few seconds after startup for the site to not remember you. (Issue #559)
 - Useful for pinned tabs. Ex. Google Calendar is pinned and open but other `google.com` cookies will not be deleted since the Google Calendar tab is open unless this option is enabled.
 
+
+
+
+## Expression Options
+### Uncheck 'Keep LocalStorage' on New Greylist Expressions
+**Default: `Disabled`**
+- For those who want to always default to clean LocalStorage on browser restart for that site.
+- Only affects NEW expressions.  Existing ones will keep their current settings.
+
+### Uncheck 'Keep LocalStorage' on New Whitelist Expressions
+**Default: `Disabled`**
+- For those who want to always default to clean LocalStorage whenever the automatic cleaning happens for that site.
+- Only affects NEW expressions.  Existing ones will keep their current settings.
+
+
+
+## Other Browsing Data Cleanup Options
 ### Enable Support for Firefox's Container Tabs (Firefox Only)
 **Default: `Disabled`**
 - Enables whitelist and cleaning support for Firefox's Container Tabs (and possibly extensions that utilizes Container Tabs).
@@ -76,21 +67,64 @@
 - As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
 ![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
 
+
+## Extension Options
+
+### Log Total Number Of Cookies Deleted
+- Only available in <= 2.1.0
+- Keeps track of how many cookies are deleted
+- This is shown only in the Welcome Screen of the settings
+
+### Enable Cleanup Log and Counter
+**Default: `Enabled`**
+- Keeps track of how many cookies are deleted
+- Creates a summary of each cleanup telling you which site's cookies were kept and which ones were clean and the reasons why
+- Useful for debugging your expression rules
+- Enabling this allows you to restore deleted cookies in CAD versions > 3.0.0
+
+### Show Number of Cookies for that Domain over the Icon
+**Default: `Enabled`**
+- _Not available on Firefox Android as no icons show up_
+- Detects how many cookies that domain (excluding third-party cookies) is currently storing.  Sets a little badge text over the browser icon of CAD.
+
+### Keep Default Icon on all list types
+**Default:  `Disabled`**
+- Available from 3.3.0+
+- Disabled:  Icons will match the color of the list that the domain matches - Blue for whitelist/no cookies, yellow for greylist, red for no matching list.
+- Enabled:  Icons will stay default (blue) regardless if domain is on a matching list.
+- NOTE:  This will be disabled if 'show number of cookies for that domain over the Icon' above is disabled!
+- NOTE 2:  Greyscale icon will appear if automatic cleaning is disabled, regardless of setting.
+
+### Show Notification After Cookie CleanUp
+**Default:  `Enabled`**
+- Show a notification about how many cookies were deleted and for which domains.
+
+### Duration for Notifications
+**Default:  `3` seconds**
+- How long the notification should stay before automatically removing itself.
+- Minimum 1 second, Maximum 5 seconds.
+
 ### Enable Popup when New Version is Released
 **Default: `Disabled`**
 - Whenever this web extension is officially released and updated on your browser, a new tab will be created and show the Welcome page, which houses the Release Notes.
 - Keep it disabled to minimize distractions.
 - A new tab with the Welcome page will always be created for new installations (v3.2.0+).
 
-### Uncheck 'Keep LocalStorage' on New Greylist Expressions
-**Default: `Disabled`**
-- For those who want to always default to clean LocalStorage on browser restart for that site.
-- Only affects NEW expressions.  Existing ones will keep their current settings.
+### Size of Popup
+**Default: `16` px**
+Available as of 3.3.1+
+- Sets the font size of popup
+- Default is `16` px as that was the browser default if it wasn't explicitly set.
+- Range from 10 to 24.  
+- Note:  Max browser popup width is 800px and height is 600px.
 
-### Uncheck 'Keep LocalStorage' on New Whitelist Expressions
-**Default: `Disabled`**
-- For those who want to always default to clean LocalStorage whenever the automatic cleaning happens for that site.
-- Only affects NEW expressions.  Existing ones will keep their current settings.
+### Size of Setting Pages
+**Default: `16` px**
+Available as of 3.3.1+
+- Sets the font size of the setting pages (i.e. the pages similar to where this setting can be adjusted)
+- Default is `16` px as that was the browser default if it wasn't explicitly set.
+- Range from 10 to 24.
+- After changing this setting, a refresh of the page is required.
 
 ### Debug Mode
 **Default: `Disabled`**
