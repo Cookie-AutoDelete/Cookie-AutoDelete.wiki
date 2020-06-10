@@ -23,6 +23,7 @@
 ### Enable Greylist Cleanup on Browser Restart
 **Default: `Enabled`**
 - Cleans cookies and other site data on browser restart, depending on your greylist and whitelist settings.
+- Disabling this will make greylist similar to whitelist.
 - Browser restart cleanup will not run if an open tab contains `about:sessionrestore`.
 
 ### Clean Cookies from Open Tabs on StartUp
