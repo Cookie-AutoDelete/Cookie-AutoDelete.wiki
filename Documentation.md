@@ -127,6 +127,13 @@ Available as of 3.3.1+
 - Range from 10 to 24.
 - After changing this setting, a refresh of the page is required.
 
+### Enable Context Menus
+**Default: `false`**
+Available as of 3.4.0+
+- Adds some usage through context menus (Right-clicks) on the Icon, Page, Link, and selected text.
+- Note that for selected text, you can have comma-separated values and it will be parsed for each.
+- Each selected text will simply be parsed through encodeURI before being added into the expression table.
+
 ### Debug Mode
 **Default: `Disabled`**
 - Added in 3.3.0+
