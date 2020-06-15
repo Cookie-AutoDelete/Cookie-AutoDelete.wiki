@@ -96,6 +96,9 @@ https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-4
 ![](https://user-images.githubusercontent.com/38152018/38452296-6eae57b4-39fe-11e8-988f-7ad82f137f49.jpg)
 - [Remove WindowBlinds](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/380)
 
+### The buttons / fonts are too big
+- In CAD Settings, scroll to the bottom and change the font size of the popup.  Re-open the popup if you need to after changing this setting.  16px default was due to the browser setting it as default when we had yet to specify one.  Use 12px for a smaller popup window/font to make it look similar to the older versions.
+
 ### Why are `example.com's` cookies being Kept/Cleaned?
 - Remember to try everything you can before reporting it on GitHub.
 - Please note that if you report a individual site, you might not get any traction from me or from other contributors as most of us don't have problems with individual sites.
