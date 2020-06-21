@@ -99,6 +99,7 @@
 ### Show Notification After Cookie CleanUp
 **Default:  `Enabled`**
 - Show a notification about how many cookies were deleted and for which domains.
+- This is only for notifications via automatic cleaning.  Manual cleaning will still show notifications.
 
 ### Duration for Notifications
 **Default:  `3` seconds**
