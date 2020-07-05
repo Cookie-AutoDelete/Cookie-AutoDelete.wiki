@@ -49,27 +49,36 @@
 
 
 ## Other Browsing Data Cleanup Options
+**Default: `Disabled`** This applies to all site data types below.
+- Not available on Firefox Android.
+- Upon enabling any of the site data cleanups, since the browsingData API doesn't allow for enumeration, **all site data for that type** will be cleared upon enabling the setting. This only happens when you enable the setting so you start with a clean slate.
+  - The warning also appears at the top of this section within settings.
+- The API for browsing data cleaning doesn't appear to support Firefox Containers. So if cookies from one container are cleared, then all of that site's data from *all containers* are deleted regardless of  rules.
+  - You are still able to enable both Containers and other browsing data cleanups.  A warning appears just above the Container setting.
+- Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the any of the other browsing data setting on.
+  - The cookie's name and content are very obvious to what the purpose is.
+  - This shouldn't be a major issue as the name is long enough to be unique.
+  - Site Data from local files can not be automatically cleaned through this extension per browser API limitations
+- As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
+
+### Enable Cache Support
+- Firefox 78+, Chrome 74+ (since CAD 3.5.0+)
+### Enable IndexedDB Support
+- Firefox 77+, Chrome 74+ (since CAD 3.5.0+)
+### Enable LocalStorage Support
+- Firefox 58+ (since CAD 2.1.0), Chrome 74+ (since CAD 3.2.0)
+### Enable Plugin Data Support
+- Firefox 78+, Chrome 74+ (since CAD 3.5.0+)
+### Enable Service Workers Support
+- Firefox 77+, Chrome 74+ (since CAD 3.5.0+)
+
+## Extension Options
+
 ### Enable Support for Firefox's Container Tabs (Firefox Only)
 **Default: `Disabled`**
 - Enables whitelist and cleaning support for Firefox's Container Tabs (and possibly extensions that utilizes Container Tabs).
 - Due to a bug in FF 55, 2.X.X+ will work only with this setting ON in FF 56+
 - Use 1.X.X for Firefox versions less than 56 *(no support will be given for 1.x and 2.x versions)*.
-
-### Enable Localstorage Support.
-**Default: `Disabled`**
-- Currently supported in Firefox 58+ (Desktop only) as well as Chrome 74+
-- Upon enabling the setting, since the browsingData API doesn't allow for enumeration, **all localstorage** will be cleared upon enabling the setting. This only happens when you enable the setting so you start with a clean localstorage.
-- The API for localstorage cleaning doesn't appear to support Containers. So if cookies from one container are cleared, then all of the site's localstorage from *all containers* are deleted regardless of whitelisting rules.
-  - You are still able to enable both Containers and Localstorage cleaning but a warning will appear. 
-- Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the localstorage setting on.
-  - The cookie's name and content are very obvious to what the purpose is.
-  - Fortunately, not many sites only use localstorage, so this shouldn't be a major issue.
-  - LocalStorage from local files can not be automatically cleaned through this extension per browser API limitations
-- As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
-![capture](https://user-images.githubusercontent.com/17077613/34324842-e35ab4de-e834-11e7-8138-4c9903f57138.PNG)
-
-
-## Extension Options
 
 ### Log Total Number Of Cookies Deleted
 - Only available in <= 2.1.0
