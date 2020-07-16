@@ -40,11 +40,12 @@
 ### Default Expression Options
 - Available as of 3.5.0.
 - To set default expression options, create an expression called `_Default:[List Type]`, replacing *[List Type]* with the actual list type in CAPITAL LETTERS (i.e. WHITE or GREY) e.g. `_Default:WHITE` or `_Default:GREY`
-- In Firefox with containers (contextual identities) enabled, this has to be created per container.
 - A button is available in **List of Expressions** to create default expression entries (for each existing container) for you to modify.  
   - Subsequent clicks will only create new default expression options if the expression doesn't exist already for each container.
 - By default all the options are checked, which means to either keep all site data and cookies (WHITE) or keep all site data and cookies until restart (GREY)
   - If no default expression entry was found, the above will still take effect depending on list type.
+  - In Firefox with containers (contextual identities) enabled, the following additional logic is first applied:
+    - If a non-default container list doesn't contain any default expression entry for that list type, it will try to fetch the default expression in default/no container. (i.e. global default expression entry goes into default/no container list)
 
 ### Uncheck 'Keep LocalStorage' on New Greylist Expressions
 **Default: `Disabled`**
