@@ -46,6 +46,7 @@
   - If no default expression entry was found, the above will still take effect depending on list type.
   - In Firefox with containers (contextual identities) enabled, the following additional logic is first applied:
     - If a non-default container list doesn't contain any default expression entry for that list type, it will try to fetch the default expression in default/no container. (i.e. global default expression entry goes into default/no container list)
+    - So: Customized default expression in non-default container > customized default expression in default container (global default) > CAD default of All Checked.
 
 ### Uncheck 'Keep LocalStorage' on New Greylist Expressions
 **Default: `Disabled`**
