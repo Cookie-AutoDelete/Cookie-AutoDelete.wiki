@@ -121,15 +121,22 @@
 - NOTE:  This will be disabled if 'show number of cookies for that domain over the Icon' above is disabled!
 - NOTE 2:  Greyscale icon will appear if automatic cleaning is disabled, regardless of setting.
 
-### Show Notification After Cookie CleanUp
+### Show Notification After Automatic Cleanup
 **Default:  `Enabled`**
-- Show a notification about how many cookies were deleted and for which domains.
-- This is only for notifications via automatic cleaning.  Manual cleaning will still show notifications.
+- Show a notification about how many cookies and site data were deleted and for which domains.
+- Can be toggled from the Popup.
+- This is only for notifications via automatic cleaning ('clean' or 'clean, include open tabs').  Manual cleaning will still show notifications.
+
+### Show Notification from Manual Site Data Cleanups
+**Default:  `Enabled`**
+- Available from 3.5.0+
+- Show a notification about how many cookies and site data were deleted and for which domain.  This normally only shows one domain.
+- This is only for notifications triggered from manual clean actions other than 'clean' and 'clean, include open tabs'.
 
 ### Duration for Notifications
 **Default:  `3` seconds**
 - How long the notification should stay before automatically removing itself.
-- Minimum 1 second, Maximum 5 seconds.
+- Minimum 1 second, Maximum 10 seconds.
 
 ### Enable Popup when New Version is Released
 **Default: `Disabled`**
