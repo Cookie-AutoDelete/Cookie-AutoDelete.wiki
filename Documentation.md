@@ -11,6 +11,11 @@
 - Useful for those accidental tab closes
 - Minimum `1` second, Maximum `2147483` seconds, this is due to `setTimeout` limitations
 
+### Enable Cleanup for Discarded/Unloaded Tabs
+**Default: `Disabled`**
+- Enable to clean tabs marked as 'discarded'.
+- Per Firefox and Chrome:  A discarded tab is one whose content has been unloaded from memory, but is still visible in the tab strip. Its content gets reloaded the next time it's activated. 
+
 ### Enable Cleanup on Domain Change
 **Default: `Disabled`**
 - Available from 2.2.0 upwards
