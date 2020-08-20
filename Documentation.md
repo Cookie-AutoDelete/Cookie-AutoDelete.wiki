@@ -76,6 +76,7 @@
 ## Other Browsing Data Cleanup Options
 **Default: `Disabled`** This applies to all site data types below.
 - Not available on Firefox Android.
+- Only affect automatic cleanup options.
 - Upon enabling any of the site data cleanups, since the browsingData API doesn't allow for enumeration, **all site data for that type** will be cleared upon enabling the setting. This only happens when you enable the setting so you start with a clean slate.
   - The warning also appears at the top of this section within settings.
 - The API for browsing data cleaning doesn't appear to support Firefox Containers. So if cookies from one container are cleared, then all of that site's data from *all containers* are deleted regardless of  rules.
@@ -88,14 +89,26 @@
 
 ### Enable Cache Support
 - Firefox 78+, Chrome 74+ (since CAD 3.5.0+)
+- https://developer.mozilla.org/en-US/docs/Glossary/Cache
+- https://en.wikipedia.org/wiki/Web_cache
 ### Enable IndexedDB Support
 - Firefox 77+, Chrome 74+ (since CAD 3.5.0+)
+- https://developer.mozilla.org/en-US/docs/Glossary/IndexedDB
+- https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API
 ### Enable LocalStorage Support
 - Firefox 58+ (since CAD 2.1.0), Chrome 74+ (since CAD 3.2.0)
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+- https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API
 ### Enable Plugin Data Support
 - Firefox 78+, Chrome 74+ (since CAD 3.5.0+)
+- Not completely sure about this one, but it claims to be removable by domain and thus we did.
+- These two links point to completely different 'plugins' - not sure which is applicable.
+- https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/Plugins
+- https://developer.mozilla.org/en-US/docs/Web/API/Document/plugins
 ### Enable Service Workers Support
 - Firefox 77+, Chrome 74+ (since CAD 3.5.0+)
+- https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
+- https://w3c.github.io/ServiceWorker/
 
 ## Extension Options
 
