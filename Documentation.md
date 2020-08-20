@@ -37,6 +37,10 @@
   - Note that previously opened tabs may complete loading BEFORE the extension had a chance to remove those cookies first, thus those cookies were already read by the site/tab first.  You may need to refresh those page again a few seconds after startup for the site to not remember you. (Issue #559)
 - Useful for pinned tabs. Ex. Google Calendar is pinned and open but other `google.com` cookies will not be deleted since the Google Calendar tab is open unless this option is enabled.
 
+### Clean All Expired Cookies
+**Default: `Disabled`**
+- Delete non-session cookies that have expired.  These expiration timestamps are set by the website/server in order for cookies to remain after its first session.  Cookies that are expired are not sent to the website/server, and existing webpages should not have access to those at all.  Expired cookies, however, may still linger in the system depending on the browser.
+
 
 
 
