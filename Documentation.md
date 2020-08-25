@@ -81,10 +81,12 @@
   - The warning also appears at the top of this section within settings.
 - The API for browsing data cleaning doesn't appear to support Firefox Containers. So if cookies from one container are cleared, then all of that site's data from *all containers* are deleted regardless of  rules.
   - You are still able to enable both Containers and other browsing data cleanups.  A warning appears just above the Container setting.
-- Due to the way this extension works, CAD will place a temporary cookie on sites that have no cookies if you have the any of the other browsing data setting on.
+- Due to the way this extension works, CAD will place a temporary cookie on all visited sites (that lasts for a few seconds) if you have the any of the other browsing data setting on.  Note that it must be enabled BEFORE the site visit.
   - The cookie's name and content are very obvious to what the purpose is.
-  - This shouldn't be a major issue as the name is long enough to be unique.
-  - Site Data from local files can not be automatically cleaned through this extension per browser API limitations
+  - This shouldn't be a major issue as the name should be long enough to be unique.
+  - Site Data from local files can not be automatically cleaned through this extension per browser API limitations.
+  - Prior to 3.5.1, this cookie was created **only** if no other cookies exist.
+  - In 3.5.1 and onward, this cookie will always be created to ensure that the data can be removed from subdomains as they need to be explicitly given.  Some subdomains will only create cookies on the base/root domain.
 - As of CAD 2.1.2, the path is now a random ID to prevent fingerprinting
 
 ### Enable Cache Support
