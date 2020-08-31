@@ -54,7 +54,7 @@ As per the words in the top part of the screenshot, there's cookies, persistent 
 
 The storage size **may** be calculated from both persistent and non-persistent combined, thus clearing the localstorage and cookies may only delete the **persistent** portion of the storage for that website, hence why we see zero cookies and that some storage may still exist - they may be from non-persistent storage, and from my brief research into the storage API on firefox it only has delete all for localStorage.
 
-IndexedDB cleanup is only available on Chrome or Firefox Desktop 77+ with CAD 3.5.0+
+In addition there have been reports that the storage size also includes indexedDB.  IndexedDB cleanup is only available on Chrome or Firefox Desktop 77+ with CAD 3.5.0+.  Further findings indicate that if there's around 64.0KB or so, then it may be an empty indexedDB for that domain.
 
 ### Why can't I move the notification pop-up?
 - Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
