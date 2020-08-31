@@ -36,12 +36,13 @@ Really? Ridiculous!
 - [X] Standard HTTP Cookies [(Cookie API)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/cookies)
 - [ ] HTTP Strict Transport Security (HSTS) Pinning (No API, but can set `SiteSecurityServiceState.txt` to read-only in Firefox)
   - This is also what CCleaner refers as "cookies".
-- [ ] Local Shared Objects (Flash Cookies) [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removePluginData)
-- [X] HTML5 Local Storage [(browsingData API, with support for cleaning by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removeLocalStorage)
-- [ ] HTML5 IndexedDB [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+- [x] Local Shared Objects (Flash Cookies) [(browsingData API, with support for cleaning by host as of 3.5.0 and Firefox 78+/Chrome) - This is 'plugin data'.](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removePluginData)
+- [X] HTML5 Local Storage [(browsingData API, with support for cleaning by host since Firefox 58+/Chrome)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/removeLocalStorage)
+- [x] HTML5 IndexedDB [(browsingData API, with support for cleaning by host as of 3.5.0 and Firefox 77+/Chrome)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
   - This also appears in Firefox's Manage Cookies and SiteData as "Storage" if CAD's localstorage cleanup is available.
 ![](https://user-images.githubusercontent.com/17077613/44936010-ead5a580-ad27-11e8-8ca5-1b156f3a4aa7.png)
-- [ ] ServiceWorkers [(API available, but none to clean by host)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+- [x] ServiceWorkers [(browsingData API, with support for cleaning by host as of 3.5.0 and Firefox 77+/Chrome)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
+- [x] Cache [(browsingData API, with support for cleaning by host as of 3.5.0 and Firefox 78+/Chrome)](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/browsingData/DataTypeSet)
 
 ### Why do I still see storage being used after CAD cleans cookies and localstorage data?
 As an extension to the above screenshot.
@@ -52,7 +53,7 @@ As per the words in the top part of the screenshot, there's cookies, persistent 
 
 The storage size **may** be calculated from both persistent and non-persistent combined, thus clearing the localstorage and cookies may only delete the **persistent** portion of the storage for that website, hence why we see zero cookies and that some storage may still exist - they may be from non-persistent storage, and from my brief research into the storage API on firefox it only has delete all for localStorage.
 
-Cleaning by IndexedDB will soon be implemented.  Once it does, only the latest release of Firefox will be supported for cleaning indexedDB.
+IndexedDB cleanup is only available on Chrome or Firefox Desktop 77+ with CAD 3.5.0+
 
 ### Why can't I move the notification pop-up?
 - Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
