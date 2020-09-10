@@ -11,8 +11,21 @@ Really? Ridiculous!
 - It gives people the chance to choose which domains to keep cookies in the whitelist.
 - There's no way to get deleted cookies back at this time; so if the cookies are deleted, they are gone forever.
 
+### Is this compatible with temporary container extensions?
+- Short answer:  Yes and No.
+- Long answer:
+  - Yes as in CAD still treats it as an actual container (it is created in Firefox after all).  
+  - No as in you would need to configure it each time (only if you need to keep certain cookies/data on tab close in that container) as there is not a global container that affects all existing containers.
+- Note that version prior to 3.6.0 will NOT remove any lists from containers that have been removed.
+  - Versions 3.5.0+ will start showing `INVALID CONTAINER` for lists that had a container but was deleted.  Note that we only match by container ID, and Firefox appears to keep incrementing the ID even after container removal, to truly keep them unique per browser.
+  - Version prior to 3.5.0 will not show this.  HOWEVER, you will be able to see it upon exporting the lists and viewing that file.
+
 ### Is there a way to turn off notifications?
 - Yeah, it's on the settings page. Click the gearbox in the top right of the popup.
+- There are two types of notifications.  
+  - 'Automatic' cleanup notifications (either automatically triggered or by clicking 'clean' or 'clean, include open tabs').
+  - 'Manual' cleanup notifications (all other cleanup options i.e. 'Clean X for this domain').
+    - These bypasses any CAD Setting Configurations.
 
 ### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie whitelist in Firefox or Chrome?
 - The main issue is that there's no API to access those.
