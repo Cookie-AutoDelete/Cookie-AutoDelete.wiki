@@ -15,7 +15,7 @@ Really? Ridiculous!
 - Short answer:  Yes and No.
 - Long answer:
   - Yes as in CAD still treats it as an actual container (it is created in Firefox after all).  
-  - No as in you would need to configure it each time (only if you need to keep certain cookies/data on tab close in that container) as there is not a global container that affects all existing containers.
+  - No as in you would need to configure it each time (only if you need to keep certain cookies/data on tab close in that container) as there is not a global container that affects all new and existing containers.
 - Note that version prior to 3.6.0 will NOT remove any lists from containers that have been removed.
   - Versions 3.5.0+ will start showing `INVALID CONTAINER` for lists that had a container but was deleted.  Note that we only match by container ID, and Firefox appears to keep incrementing the ID even after container removal, to truly keep them unique per browser.
   - Version prior to 3.5.0 will not show this.  HOWEVER, you will be able to see it upon exporting the lists and viewing that file.
