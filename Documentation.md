@@ -116,7 +116,7 @@
 
 ### Enable Support for Firefox's Container Tabs
 **Default: `Disabled`**
-- Mozilla Firefox Browser Only.
+- Mozilla Firefox Desktop Browser Only.
 - Enables whitelist and cleaning support for Firefox's Container Tabs (and possibly extensions that utilizes Container Tabs).
 - If this is disabled, any new expressions created through the popup on that container will not be cleaned/looked at.  Only the default (No Container) will be cleaned.
 - This extension does not play well with other extensions that operates in a 'temporary container mode' due to the fact that each container MUST be configured separately.  There is no global list/configuration that will affect all containers (with the exception of the other browsing data items per note above).
@@ -125,7 +125,8 @@
 
 ### Enable Automatic Removal of Expression List when its Container is Removed
 **Default: `Enabled`**
-- Mozilla Firefox Browser Only.
+- Mozilla Firefox Desktop Browser Only.
+- Available from 3.6.0+
 - Automatically removes the related expression list and its expressions when its corresponding container is deleted.
 - This only affects newly deleted containers.  Existing lists with no matching containers are not removed.
 
