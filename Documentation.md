@@ -3,7 +3,7 @@
 ### Enable Automatic Cleaning
 **Default: `Disabled`**
 - Disabled: Extension can be used manually with the popup buttons.
-- Enabled: Automatic Cleaning happens on tab close and well as browser restart.
+- Enabled: Automatic Cleaning happens on a combination of these triggers:  tab close, domain change, browser restart.
 
 ### Delay Before Automatic Cleaning
 **Default: `15` seconds**
