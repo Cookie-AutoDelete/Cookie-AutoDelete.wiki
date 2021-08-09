@@ -200,7 +200,15 @@ Available as of 3.3.1+
 Available as of 3.4.0+
 - Adds some usage through context menus (Right-clicks) on the Icon, Page, Link, and selected text.
 - Note that for selected text, you can have comma-separated values and it will be parsed for each.
-- Each selected text will simply be parsed through encodeURI before being added into the expression table.
+- Each selected text will simply be parsed through `encodeURI` before being added into the expression table.
+
+### Override Visual Text
+**Default: _original value_**
+Available as of 3.7.0+
+- 'WhiteList' and 'GreyList' can now be visually renamed as needed in the extension.  This will propagate through most areas upon saving.
+- If the values are the same as the original value, it will be cleared.
+- Any values saved will be encoded in the backend and in the export of settings.
+- Note that import and exports of expressions and settings will continue to use existing terms and values.
 
 ### Debug Mode
 **Default: `Disabled`**
