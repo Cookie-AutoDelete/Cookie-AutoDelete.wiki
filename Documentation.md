@@ -181,7 +181,7 @@
 
 ### Size of Popup
 **Default: `16` px**
-Available as of 3.3.1+
+- Available as of 3.3.1+
 - Sets the font size of popup
 - Default is `16` px as that was the browser default if it wasn't explicitly set.
 - Range from 10 to 24.  
@@ -189,7 +189,7 @@ Available as of 3.3.1+
 
 ### Size of Setting Pages
 **Default: `16` px**
-Available as of 3.3.1+
+- Available as of 3.3.1+
 - Sets the font size of the setting pages (i.e. the pages similar to where this setting can be adjusted)
 - Default is `16` px as that was the browser default if it wasn't explicitly set.
 - Range from 10 to 24.
@@ -197,14 +197,14 @@ Available as of 3.3.1+
 
 ### Enable Context Menus
 **Default: `false`**
-Available as of 3.4.0+
+- Available as of 3.4.0+
 - Adds some usage through context menus (Right-clicks) on the Icon, Page, Link, and selected text.
 - Note that for selected text, you can have comma-separated values and it will be parsed for each.
 - Each selected text will simply be parsed through `encodeURI` before being added into the expression table.
 
 ### Override Visual Text
 **Default: _original value_**
-Available as of 3.7.0+
+- Available as of 3.7.0+
 - 'WhiteList' and 'GreyList' can now be visually renamed as needed in the extension.  This will propagate through most areas upon saving.
 - If the values are the same as the original value, it will be cleared.
 - Any values saved will be encoded in the backend and in the export of settings.
