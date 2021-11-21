@@ -8,7 +8,7 @@ If you don't, please visit the [repository homepage](https://github.com/Cookie-A
   - >BE CAREFUL
 On first run, the Program destroyed all my cookies WITHOUT WARNING and tells me how I can recover it afterwards.
 Really? Ridiculous!
-- It gives people the chance to choose which domains to keep cookies in the whitelist.
+- It gives people the chance to choose which domains to keep cookies in the Keeplist.
 - There's no way to get deleted cookies back at this time; so if the cookies are deleted, they are gone forever.
 
 ### Is this compatible with temporary container extensions?
@@ -27,17 +27,17 @@ Really? Ridiculous!
   - 'Manual' cleanup notifications (all other cleanup options i.e. 'Clean X for this domain').
     - These bypasses any CAD Setting Configurations.
 
-### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie whitelist in Firefox or Chrome?
+### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie lists/configurations in Firefox or Chrome?
 - The main issue is that there's no API to access those.
 
 ### How do I set all cookies to be deleted on browser restart rather than on tab close?
-- Add a wildcard `*` to the greylist.
-- Ensure `Keep All Cookies` is **still CHECKED/ENABLED** (as well as `Keep Localstorage` if desired/available) on the greylist wildcard.
-- To keep certain cookies forever and remove the rest after browser restart, the domain should be added to both whitelist and greylist, with the cookies to keep forever on whitelist checked/enabled.
-- Whitelisting still works because the whitelist takes precedence over the greylist so you will see 2 entries for a whitelisted site in the popup.
+- Add a wildcard `*` to the RestartList.
+- Ensure `Keep All Cookies` is **still CHECKED/ENABLED** (as well as `Keep Localstorage` if desired/available) on the RestartList wildcard.
+- To keep certain cookies forever and remove the rest after browser restart, the domain should be added to both KeepList and RestartList, with the cookies to keep forever on KeepList checked/enabled.
+- KeepList still works because it takes precedence over the RestartList so you will see 2 entries for a KeepList site in the popup.
 
 ### What do all the cleanup options mean?
-| |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|GreyList|WhiteList|
+| |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|RestartList|KeepList|
 |---|:---:|:---:|:---:|:---:|
 |Normal Cleanup|X|   |   |   |
 |Cleanup, include open tabs|X|X|   |   |
@@ -78,13 +78,13 @@ In addition there have been reports that the storage size also includes indexedD
   -    _[For further details on the requirements for the above two permissions, refer to this response](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/582#issuecomment-546663100) (issue #582)_
 - Display notifications to you: Self explanatory.
 - Read and modify privacy settings: Automatic detection of First Party Isolation support. Although the Privacy permission gives CAD "read and modify" permissions, NO MODIFICATIONS are done to your privacy settings, CAD only reads the setting of First Party Isolation. The privacy permission unfortunately cannot be given granular control, so this will stay for now.
-- Access browser tabs: CAD uses this permission to display the site hostname in the popup for easy whitelisting/greylisting, displaying the amount of cookies for that site, and which rules apply to that site.
+- Access browser tabs: CAD uses this permission to display the site hostname in the popup for easier additions to KeepList or RestartList, displaying the amount of cookies for that site, and which rules apply to that site.
 
 ### How do I reset the extension settings?
 https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-454472981
 
 ## Issues
-### I get a whitelist undefined error in Firefox
+### I get a KeepList or RestartList undefined error in Firefox
 - Turn on e10s.
 - Turn off contextual identities support in the extension.
 
@@ -96,7 +96,7 @@ https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-4
 ### Some cookies are being deleted
 - If you are coming from SDC and find that some cookies are deleted on shutdown, it's probably because SDC still has it whitelist intact in Firefox permissions. In this case, try deleting `permissions.sqlite` in your profile.
 
-### Some cookies are being deleted even though the site is greylisted or whitelisted
+### Some cookies are being deleted even though the site is in KeepList or RestartList
 - Some sites may set ['Session' cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#Session_cookies) instead of 'Persistent' Cookies.   [Issue#518](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/518)
 - Some sites may set an expiry date/time for those cookies.
   - These cookies may be automatically removed outside of this webextension.
