@@ -1,6 +1,10 @@
-_Updated 2019 November 30_
+_Updated 2022 March 12_
 
 
-Cookie-AutoDelete (CAD) does not collect the personal information of the person using Cookie-AutoDelete, unless otherwise enabled through the `'Enable Cleanup Log and Counter'` setting which also enables the ability to undo what this extension removed.  Regardless of the aforementioned setting, this extension does not send its collected data and information anywhere.  All other data and information not considered as personal information are hereby bind.
+Cookie-AutoDelete (CAD) will collect and locally store on their browser some of the personal information of the person using Cookie-AutoDelete, primarily user-submitted URLs and specific cookie names, created through the web extension popup or through the CAD settings.  If `'Enable Cleanup Log and Counter'` setting is enabled, a 'snapshot' of the cookies deleted will also be locally stored through the browser and will also enable the ability to undo/restore the cookies that were removed through this web extension.  These 'snapshots' can be manually removed through the popup or CAD Settings.  When removed, we will not be able to restore those cookies anymore.  Regardless of the aforementioned setting, this extension does not send its collected data and information anywhere.  All other data and information not considered as personal information are hereby bind.
+
+While the cleanup function is being performed, we will be collecting the URLs of all currently opened tabs of the browser.  This data will not be kept after the cleanup function completes.
+
+By enabling any of the browsing data other than cookies, CAD will create a cookie for the visited domain only if no cookies were found for that domain by the time the site/tab has completed loading.  This is to ensure we are able to clean the browsing data of those domains when the cleanup function runs.  The CAD cookie will be cleaned up when the cleanup function has been triggered (alongside those enabled browsing data options).
 
 Please keep in mind that when providing details through GitHub Issues or Pull Requests to further enhance this extension, any data or information you provide (including screenshots), may expose some personal information to a certain extent (e.g. links, cookie names, cleanup logs, etc).
