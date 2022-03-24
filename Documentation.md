@@ -197,6 +197,7 @@
 
 ## List of Expressions
 ### Enter Expression
+- Please note that this only applies to the textbox shown at the top of this page, not when editing individual entries.
 - Enter expressions in this format:
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
