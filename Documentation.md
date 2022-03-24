@@ -197,7 +197,6 @@
 
 ## List of Expressions
 ### Enter Expression
-- Please note that this only applies to the textbox shown at the top of this page, not when editing individual entries.
 - Enter expressions in this format:
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
@@ -205,7 +204,7 @@
      - This means that if you want to set all cookies to delete after browser restart, add a `*` to the RestartList
 - `www.example.com` matches a rule for `example.com` because the `www` part is stripped
 - As of v3.1.0, Regular Expressions can be entered in the form of `/google\.(ca|com)/`.  Thanks to maltsev PR #649.
-- As of v3.1.0, Multiple Expressions can be entered.  Just needs to be comma-separated and can be a mix of sites and regular expressions (e.g. `*.github.com, example.com,/mozilla/`) and each value will be added in separately.  Spaces between commas are optional, and will be removed for each expression given.
+- As of v3.1.0, Multiple Expressions can be entered.  Just needs to be comma-separated and can be a mix of sites and regular expressions (e.g. `*.github.com, example.com,/mozilla/`) and each value will be added in separately.  Spaces between commas are optional, and will be removed for each expression given.  This only applies when creating new expression entries, not when editing existing entries - those are only for one domain (with wildcards), or one regular expression.
 
 ### Keeping specific cookies
 1. Add the site/regular expression to the KeepList
