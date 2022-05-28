@@ -58,11 +58,17 @@
     - So: Customized default expression in non-default container > customized default expression in default container (global default) > CAD default of All Checked.
 
 ## Other Browsing Data Cleanup Options
+### Clean Existing Data for Newly Enabled Browsing Data Types
+**Default: `Enabled`**
+- Available from 3.8.0 upwards
+- If Enabled, and upon enabling any of the site data cleanups, **all site data for that type** will be cleared. This only happens when you enable the setting so you start with a clean slate.
+- If Disabled, enabling any of the site data cleanups will keep existing data as is.  Please note that since the browsingData API doesn't allow for enumeration, you will need to visit the domains again first or hope that an existing (unwanted) cookie for that domain is available to trigger a site data cleanup (including site data from unwanted domains).
+  - The warning also appears at the top of this section within settings.
+
+### Site Data Types
 **Default: `Disabled`** This applies to all site data types below.
 - Not available on Firefox Android.
 - Only affect automatic cleanup options.
-- Upon enabling any of the site data cleanups, since the browsingData API doesn't allow for enumeration, **all site data for that type** will be cleared upon enabling the setting. This only happens when you enable the setting so you start with a clean slate.
-  - The warning also appears at the top of this section within settings.
 - The API for browsing data cleaning doesn't appear to support Firefox Containers. So if cookies from one container are cleared, then all of that site's data from *all containers* are deleted regardless of  rules.
   - You are still able to enable both Containers and other browsing data cleanups.  A warning appears just above the Container setting.
 - Due to the way this extension works, CAD will place a temporary cookie on all visited sites (that lasts for a few seconds) if you have the any of the other browsing data setting on.  Note that it must be enabled BEFORE the site visit.
