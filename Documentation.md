@@ -65,7 +65,7 @@
 - If Disabled, enabling any of the site data cleanups will keep existing data as is.  Please note that since the browsingData API doesn't allow for enumeration, you will need to visit the domains again first or hope that an existing (unwanted) cookie for that domain is available to trigger a site data cleanup (including site data from unwanted domains).
   - The warning also appears at the top of this section within settings.
 
-### Site Data Types
+### Browsing/Site Data Types
 **Default: `Disabled`** This applies to all site data types below.
 - Not available on Firefox Android.
 - Only affect automatic cleanup options.
