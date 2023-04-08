@@ -23,12 +23,13 @@
 - Ex. Go from `google.com` to `reddit.com` in the same tab, `google.com`'s site data are cleaned within the delay
 - Useful for people who don't use a lot of tabs
 - This could break some sites which rely on cookies from another site to login. Ex. Log in to `youtube.com` -> redirect to `google.com` -> redirect back to `youtube.com`
-  - Some solutions are to have a higher delay or add those sites to the RestartList.
+  - Some solutions are to have a higher delay or add those sites to the RestartList/GreyList.
 
 ### Enable RestartList Cleanup on Browser Restart
+### Enable GreyList Cleanup on Browser Restart
 **Default: `Enabled`**
-- Cleans cookies and other site data on browser restart, depending on your RestartList and KeepList settings.
-- Disabling this will make RestartList similar to KeepList.
+- Cleans cookies and other site data on browser restart, depending on your RestartList/GreyList and KeepList/WhiteList settings.
+- Disabling this will make RestartList/GreyList similar to KeepList/WhiteList.
 - Browser restart cleanup will not run if an open tab contains `about:sessionrestore`.
 
 ### Clean Cookies from Open Tabs on StartUp
@@ -48,10 +49,10 @@
 
 ### Default Expression Options
 - Available as of 3.5.0.
-- To set default expression options, create an expression called `_Default:[List Type]`, replacing *[List Type]* with the actual list type in CAPITAL LETTERS (i.e. KEEP or RESTART) e.g. `_Default:KEEP` or `_Default:RESTART`
+- To set default expression options, create an expression called `_Default:[List Type]`, replacing *[List Type]* with the actual list type in CAPITAL LETTERS (i.e. WHITE (KEEP) or GREY (Restart)) e.g. `_Default:WHITE` or `_Default:GREY`
 - A button is available in **List of Expressions** to create default expression entries (for each existing container) for you to modify.  
   - Subsequent clicks will only create new default expression options if the expression doesn't exist already for each container.
-- By default all the options are checked, which means to either keep all site data and cookies (KEEP) or keep all site data and cookies until restart (RESTART)
+- By default all the options are checked, which means to either keep all site data and cookies (WHITE) or keep all site data and cookies until restart (GREY)
   - If no default expression entry was found, the above will still take effect depending on list type.
   - In Firefox with containers (contextual identities) enabled, the following additional logic is first applied:
     - If a non-default container list doesn't contain any default expression entry for that list type, it will try to fetch the default expression in default/no container. (i.e. global default expression entry goes into default/no container list)
@@ -141,7 +142,7 @@
 ### Keep Default Icon on all list types
 **Default:  `Disabled`**
 - Available from 3.3.0+
-- Disabled:  Icons will match the color of the list that the domain matches - Blue for KeepList/no cookies, yellow for RestartList, red for no matching list.
+- Disabled:  Icons will match the color of the list that the domain matches - Blue for WhiteList/KeepList/no cookies, yellow for GreyList/RestartList, red for no matching list.
 - Enabled:  Icons will stay default (blue) regardless if domain is on a matching list.
 - NOTE:  This will be disabled if 'show number of cookies for that domain over the Icon' above is disabled!
 - NOTE 2:  Greyscale icon will appear if automatic cleaning is disabled, regardless of setting.
@@ -207,23 +208,25 @@
   - `google.com` -> keep cookies only from google.com
   - `*.google.com` -> keep cookies from google.com and subdomains (Ex. `calendar.google.com`, `a.b.c.d.google.com`)
   - TIP: the wildcard functions similarly as you would expect: `gi*b.com` will match `gitlab.com` and `github.com`
-     - This means that if you want to set all cookies to delete after browser restart, add a `*` to the RestartList
+     - This means that if you want to set all cookies to delete after browser restart, add a `*` to the GreyList/RestartList
 - `www.example.com` matches a rule for `example.com` because the `www` part is stripped
 - As of v3.1.0, Regular Expressions can be entered in the form of `/google\.(ca|com)/`.  Thanks to maltsev PR #649.
 - As of v3.1.0, Multiple Expressions can be entered.  Just needs to be comma-separated and can be a mix of sites and regular expressions (e.g. `*.github.com, example.com,/mozilla/`) and each value will be added in separately.  Spaces between commas are optional, and will be removed for each expression given.  This only applies when creating new expression entries, not when editing existing entries - those are only for one domain (with wildcards), or one regular expression.
 
 ### Keeping specific cookies
-1. Add the site/regular expression to the KeepList
+1. Add the site/regular expression to the WhiteList/KeepList
 2. Uncheck `Keep All Cookies`
 3. Check the box with the cookie names you wish to keep
 
 ### KeepList
-- Sites on the KeepList will usually **not** be cleaned by CAD unless otherwise configured.
+### WhiteList
+- Sites on the WhiteList/KeepList will usually **not** be cleaned by CAD unless otherwise configured.
   - Note that cookies may be marked as session only or has an expiry date in the past and removed by the browser.
 - Useful for sites where you want to stay logged in
 
 ### RestartList
-- Sites on the RestartList will usually only be kept until the next **browser startup**.
+### GreyList
+- Sites on the GreyList/RestartList will usually only be kept until the next **browser startup**.
   - **Check** `Keep All Cookies` to clear all related cookies for that expression upon browser restart.
   - **Check** specific cookie names to clear it upon browser restart.  The rest will be treated as non-listed.
 - Useful for sites where the user wants to stay logged in but eventually clean the site's cookies on browser restart
@@ -242,7 +245,7 @@ Revised to include specific containers and cookie names to keep/clear on reboot.
     "default": [
       {
         "expression": "/mozilla/, /example.com/",
-        "listType": "KEEP",
+        "listType": "WHITE",
         "storeId": "default",
         "cleanLocalStorage": false,
         "cookieNames": [
@@ -254,19 +257,19 @@ Revised to include specific containers and cookie names to keep/clear on reboot.
       },
       {
         "expression": "github.com",
-        "listType": "RESTART",
+        "listType": "GREY",
         "storeId": "default"
       },
       {
         "expression": "example.com",
-        "listType": "KEEP",
+        "listType": "WHITE",
         "storeId": "default"
       }
     ],
     "firefox-container-1": [
       {
         "expression": "example.com",
-        "listType": "KEEP",
+        "listType": "WHITE",
         "storeId": "firefox-container-1"
       }
     ]
@@ -279,7 +282,7 @@ Revised to include specific containers and cookie names to keep/clear on reboot.
   | Setting Item | Example | Description / Comments | Required / Optional |
   | :--- | :---: | --- | :---: |
   | `expression` | `"*.mozilla.org, /example/, github.com"` | The domain / regex in question.  Multiple domains must be comma-separated within one set of quotes only.  If there are multiple comma-separated domains in one expression object item, each will have a copy of the settings noted in that item. | **Required** |
-  | `listType` | `"KEEP"` | The list for expression to be categorized under.  Currently only `KEEP` or `RESTART`. | **Required** |
+  | `listType` | `"KEEP"` | The list for expression to be categorized under.  Currently only `WHITE` (KEEP) or `GREY` (RESTART). | **Required** |
   | `storeId` | `"default"` | For Chrome and Firefox (non-containers), it is `default`.  Firefox container users will have additional storeId e.g. `firefox-container-1`.  See example above for usage.  Note that the display name in Firefox is currently not used in imports. This should be the same name as the parent container. | **Required** |
   | `cleanLocalStorage` | `true` | Clean localstorage for expression given. | *optional* | 
   | `cookieNames` | `[ "coo_kie", "tz", "example" ]` | List of cookies to be checked.  Action depends on `listType` | *optional* |
