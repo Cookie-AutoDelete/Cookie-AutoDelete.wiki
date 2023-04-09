@@ -27,6 +27,13 @@ Really? Ridiculous!
   - 'Manual' cleanup notifications (all other cleanup options i.e. 'Clean X for this domain').
     - These bypasses any CAD Setting Configurations.
 
+### Why can't I move the notification pop-up?
+- Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
+
+### Is there a way to turn off sounds from notifications in Firefox 111+?
+- Firefox 111+ started using native OS notifications, so check with your Operating System (OS) for their notification settings for Firefox.
+- Regardless of browser/versions, the Notification API for web extensions have no configurations to specify audio/sounds.
+
 ### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie lists/configurations in Firefox or Chrome?
 - The main issue is that there's no API to access those.
 
@@ -37,7 +44,7 @@ Really? Ridiculous!
 - KeepList still works because it takes precedence over the RestartList so you will see 2 entries for a KeepList site in the popup.
 
 ### What do all the cleanup options mean?
-| |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|RestartList|KeepList|
+| |Cookies that don't correspond to an open tab|Cookies that correspond to an open tab|GreyList/RestartList|WhiteList/KeepList|
 |---|:---:|:---:|:---:|:---:|
 |Normal Cleanup|X|   |   |   |
 |Cleanup, include open tabs|X|X|   |   |
@@ -69,22 +76,19 @@ The storage size **may** be calculated from both persistent and non-persistent c
 
 In addition there have been reports that the storage size also includes indexedDB.  IndexedDB cleanup is only available on Chrome or Firefox Desktop 77+ with CAD 3.5.0+.  Further findings indicate that if there's around 64.0KB or so, then it may be an empty indexedDB for that domain.
 
-### Why can't I move the notification pop-up?
-- Since CAD uses the [notification API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications), `the details of how notifications appear and behave may differ according to the operating system and the user's settings.` While it allows CAD to use the same code everywhere, it is impossible to add a setting to control where the notification appears on Mobile/Windows/Mac/Linux.
-
 ### What are the Permissions used for?
 - Access your data for all websites: CAD requests this to delete cookies for all sites
 - Clear recent browsing history, cookies and related data: Ability to delete LocalStorage.
   -    _[For further details on the requirements for the above two permissions, refer to this response](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/582#issuecomment-546663100) (issue #582)_
 - Display notifications to you: Self explanatory.
 - Read and modify privacy settings: Automatic detection of First Party Isolation support. Although the Privacy permission gives CAD "read and modify" permissions, NO MODIFICATIONS are done to your privacy settings, CAD only reads the setting of First Party Isolation. The privacy permission unfortunately cannot be given granular control, so this will stay for now.
-- Access browser tabs: CAD uses this permission to display the site hostname in the popup for easier additions to KeepList or RestartList, displaying the amount of cookies for that site, and which rules apply to that site.
+- Access browser tabs: CAD uses this permission to display the site hostname in the popup for easier additions to WhiteList/KeepList or GreyList/RestartList, displaying the amount of cookies for that site, and which rules apply to that site.
 
 ### How do I reset the extension settings?
 https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-454472981
 
 ## Issues
-### I get a KeepList or RestartList undefined error in Firefox
+### I get a WhiteList/KeepList or GreyList/RestartList undefined error in Firefox
 - Turn on e10s.
 - Turn off contextual identities support in the extension.
 
@@ -96,7 +100,7 @@ https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/484#issuecomment-4
 ### Some cookies are being deleted
 - If you are coming from SDC and find that some cookies are deleted on shutdown, it's probably because SDC still has it whitelist intact in Firefox permissions. In this case, try deleting `permissions.sqlite` in your profile.
 
-### Some cookies are being deleted even though the site is in KeepList or RestartList
+### Some cookies are being deleted even though the site is in WhiteList/KeepList or GreyList/RestartList
 - Some sites may set ['Session' cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#Session_cookies) instead of 'Persistent' Cookies.   [Issue#518](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/518)
 - Some sites may set an expiry date/time for those cookies.
   - These cookies may be automatically removed outside of this webextension.
