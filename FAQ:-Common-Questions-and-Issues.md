@@ -34,10 +34,11 @@ Really? Ridiculous!
 - Firefox 111+ started using native OS notifications, so check with your Operating System (OS) for their notification settings for Firefox.
 - Regardless of browser/versions, the Notification API for web extensions have no configurations to specify audio/sounds.
 - As such, you now have to make a choice
-  - keep using the native system notifications (which also shows in the action center for the predefined time)
+  - keep using the native system notifications (which also shows in the history of windows action for the predefined time)
     - You'll need to go to your system settings and mute all notifications from Firefox then.
   - Switch back to the old Firefox notifications
     - requires tweaking `about:config` yourself: search for `alerts.useSystemBackend` and change to `false`
+    - As with the old way, it is not connected with the native OS notification/history so once closed there's no getting those notifications back.
 
 ### Why is there no import from SDC?/Why Cookie AutoDelete doesn't use the native cookie lists/configurations in Firefox or Chrome?
 - The main issue is that there's no API to access those.
