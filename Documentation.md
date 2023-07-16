@@ -94,10 +94,9 @@
 - https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API
 ### Enable Plugin Data Support
 - Firefox 78+, Chrome 74+ (since CAD 3.5.0+)
-- Not completely sure about this one, but it claims to be removable by domain and thus we did.
-- These two links point to completely different 'plugins' - not sure which is applicable.
-- https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/Plugins
-- https://developer.mozilla.org/en-US/docs/Web/API/Document/plugins
+- Primarily Adobe Flash Plugin Data (which has been deprecated).
+  - Chrome has deprecated this since Chrome 88 and is ignored / no effect.
+- https://developer.mozilla.org/en-US/docs/Glossary/Plugin
 ### Enable Service Workers Support
 - Firefox 77+, Chrome 74+ (since CAD 3.5.0+)
 - https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
